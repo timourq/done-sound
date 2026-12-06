@@ -1,0 +1,14 @@
+{
+    "name":  "done-sound",
+    "owner":  {
+                  "name":  "timourq"
+              },
+    "plugins":  [
+                    {
+                        "name":  "done-sound",
+                        "source":  "./",
+                        "description":  "Plays a short sound every time Claude finishes a response (Windows, macOS)."
+                    }
+                ],
+    "description":  "Plays a sound when Claude finishes a response."
+}
