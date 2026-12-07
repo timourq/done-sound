@@ -1,12 +1,55 @@
 # done-sound
 
-A Claude Code plugin that plays a short sound every time Claude finishes a response.
+Plays a short sound every time your AI coding assistant finishes a response.
 
-Works on **Windows** (built-in Windows media player via PowerShell) and **macOS** (built-in `afplay`). No extra software needed.
+Works with **Claude Code**, **Cursor**, **OpenAI Codex CLI** and **Gemini CLI**, on **Windows** (built-in Windows media player via PowerShell) and **macOS** (built-in `afplay`). No extra software needed.
 
-## Install
+## Install (one double-click)
 
-At the prompt of a Claude Code session:
+1. Download this repository: green **Code** button → **Download ZIP**, then unzip it.
+2. In the unzipped folder, double-click:
+   - **Windows:** `install-windows.cmd`
+   - **macOS:** `install-mac.command`
+3. Restart the AI tools.
+
+The installer finds which of the four tools are on the computer and adds the sound to each of them; it skips the ones that are not installed. It prints what it did, for example:
+
+```
+Claude Code: installed
+Cursor:     installed
+Gemini CLI: not found, skipped
+Codex CLI:  installed
+```
+
+**If Windows warns** ("Windows protected your PC"): click **More info** → **Run anyway**.
+
+**If macOS refuses to open the file:** right-click `install-mac.command` → **Open** → **Open**. If it says you don't have permission, open Terminal in the folder and run:
+
+```
+sh install-mac.command
+```
+
+### What the installer changes
+
+| Tool | Settings file | Event |
+| --- | --- | --- |
+| Claude Code | `~/.claude/settings.json` | `Stop` |
+| Cursor | `~/.cursor/hooks.json` | `stop` |
+| Codex CLI | `~/.codex/config.toml` | `notify` |
+| Gemini CLI | `~/.gemini/settings.json` | `AfterAgent` |
+
+- The sound and the player are copied to `~/.done-sound/`.
+- Existing settings are kept; each changed file gets a `.bak` copy first.
+- Running the installer again changes nothing.
+- Claude Code is skipped if the done-sound plugin (below) is already installed, so the sound does not play twice.
+- If Codex already has a `notify` command, the installer leaves it alone and prints the line to use instead.
+- If a tool is installed later, run the installer again.
+
+To remove it: delete the `done-sound` entry from the settings files above (the `notify` line in Codex) and the `~/.done-sound` folder.
+
+## Claude Code only: install as a plugin
+
+Instead of the installer, Claude Code users can install the plugin. At the prompt of a Claude Code session:
 
 ```
 /plugin install done-sound --marketplace timourq/done-sound
@@ -18,14 +61,12 @@ Answer `y` to add the marketplace, then pick a scope. Or from a shell:
 claude plugin install done-sound --marketplace timourq/done-sound
 ```
 
-The sound starts in new sessions.
+The sound starts in new sessions. To remove it: `/plugin uninstall done-sound`. Use either the plugin or the installer for Claude Code, not both.
 
 ## Change the sound
 
-Replace `sounds/done.mp3` in the installed plugin with any mp3/wav (keep the name).
+Replace `done.mp3` (keep the name) in `~/.done-sound/`, and in the installed plugin under `sounds/` if you use the plugin.
 
-## Remove
+## Not supported
 
-```
-/plugin uninstall done-sound
-```
+Linux, and chat apps in the browser or on the phone (claude.ai, ChatGPT, Gemini): they cannot run commands on your computer.
