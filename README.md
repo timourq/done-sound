@@ -29,6 +29,26 @@ Codex CLI:  installed
 sh install-mac.command
 ```
 
+### Or ask your AI assistant to install it
+
+Paste this into Claude Code, Cursor, Codex or Gemini CLI (any of them can run commands on your computer):
+
+```
+Install the done-sound notification from https://github.com/timourq/done-sound for me.
+1. Download the repository (git clone, or the ZIP from
+   https://github.com/timourq/done-sound/archive/refs/heads/main.zip) into a temporary folder.
+2. Read its README.md and other-ai/install-windows.ps1 or other-ai/install-mac.sh before running anything.
+3. Run the installer for my system:
+   - Windows: powershell -NoProfile -ExecutionPolicy Bypass -File other-ai\install-windows.ps1
+   - macOS:   sh other-ai/install-mac.sh
+4. Show me the installer's report (which tools were installed or skipped).
+5. Play the sound once to check it works:
+   - Windows: powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.done-sound\play.ps1" -Play
+   - macOS:   afplay ~/.done-sound/done.mp3
+6. Tell me which tools I need to restart.
+Do not change any other settings.
+```
+
 ### What the installer changes
 
 | Tool | Settings file | Event |
