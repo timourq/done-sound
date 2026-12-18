@@ -4,7 +4,7 @@ if (-not (Test-Path -LiteralPath $file)) { exit 0 }
 Add-Type -AssemblyName PresentationCore
 $p = New-Object System.Windows.Media.MediaPlayer
 $p.Open([uri]$file)
-$p.Volume = 1.0
+$p.Volume = 0.3   # 30%; 1.0 = full volume
 $p.Play()
 $t = 0
 while (-not $p.NaturalDuration.HasTimeSpan -and $t -lt 30) { Start-Sleep -Milliseconds 100; $t++ }
