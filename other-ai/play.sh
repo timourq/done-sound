@@ -4,7 +4,8 @@
 # Extra arguments (Codex passes one) are ignored.
 f="$(cd "$(dirname "$0")" && pwd)/done.mp3"
 if [ -f "$f" ]; then
-  (afplay "$f" </dev/null >/dev/null 2>&1 &)
+  # -v 0.3 = 30% volume; 1 = full volume
+  (afplay -v 0.3 "$f" </dev/null >/dev/null 2>&1 &)
 fi
 echo '{}'
 exit 0
