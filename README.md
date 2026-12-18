@@ -44,7 +44,7 @@ Install the done-sound notification from https://github.com/timourq/done-sound f
 4. Show me the installer's report (which tools were installed or skipped).
 5. Play the sound once to check it works:
    - Windows: powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.done-sound\play.ps1" -Play
-   - macOS:   afplay ~/.done-sound/done.mp3
+   - macOS:   afplay -v 0.3 ~/.done-sound/done.mp3
 6. Tell me which tools I need to restart.
 Do not change any other settings.
 ```
@@ -83,9 +83,14 @@ claude plugin install done-sound --marketplace timourq/done-sound
 
 The sound starts in new sessions. To remove it: `/plugin uninstall done-sound`. Use either the plugin or the installer for Claude Code, not both.
 
-## Change the sound
+## Change the sound or the volume
 
 Replace `done.mp3` (keep the name) in `~/.done-sound/`, and in the installed plugin under `sounds/` if you use the plugin.
+
+The sound plays at 30% volume. To change it, edit the number (`0.3` = 30%, `1` = full volume):
+
+- Windows: `$p.Volume = 0.3` in `~/.done-sound/play.ps1` (plugin: `hooks/play.ps1`)
+- macOS: `afplay -v 0.3` in `~/.done-sound/play.sh` (plugin: `hooks/hooks.json`)
 
 ## Not supported
 
