@@ -1,6 +1,6 @@
 {
     "name":  "done-sound",
-    "version":  "0.1.0",
+    "version":  "0.1.1",
     "description":  "Plays a short sound every time Claude finishes a response (Windows, macOS).",
     "author":  {
                    "name":  "timourq"
